@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+@import url("https://fonts.googleapis.com/css2?family=Raleway&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Text&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono&display=swap");
+
+@layer base {
+  :root {
+    --background: 220 15% 8%;
+    --foreground: 40 20% 90%;
+
+    --card: 220 12% 12%;
+    --card-foreground: 40 20% 90%;
+
+    --popover: 220 12% 12%;
+    --popover-foreground: 40 20% 90%;
+
+    --primary: 43 80% 55%;
+    --primary-foreground: 220 15% 8%;
+
+    --secondary: 220 10% 18%;
+    --secondary-foreground: 40 15% 80%;
+
+    --muted: 220 10% 15%;
+    --muted-foreground: 220 8% 55%;
+
+    --accent: 43 60% 40%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 10% 20%;
+    --input: 220 10% 20%;
+    --ring: 43 80% 55%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 15% 6%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 43 80% 55%;
+    --sidebar-primary-foreground: 220 15% 8%;
+    --sidebar-accent: 220 10% 15%;
+    --sidebar-accent-foreground: 40 20% 90%;
+    --sidebar-border: 220 10% 18%;
+    --sidebar-ring: 43 80% 55%;
+
+    --gold-glow: 43 90% 60%;
+    --gold-dim: 43 40% 30%;
+    --surface-elevated: 220 12% 14%;
+    --font-sans: Raleway, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+    --font-serif: "Crimson Text", ui-serif, Georgia, Cambria, Times New Roman, Times, serif;
+    --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+    --shadow-sm: 0px 1px 2.5px 0px hsla(0, 0%, 0%, 0.1);
+    --shadow: 0px 1px 5px 0px hsla(0, 0%, 0%, 0.1);
+    --shadow-md: 0px 1px 7.5px 0px hsla(0, 0%, 0%, 0.1);
+    --shadow-lg: 0px 1px 12.5px 0px hsla(0, 0%, 0%, 0.1);
+  }
+
+  .dark {
+    --background: 220 15% 8%;
+    --foreground: 40 20% 90%;
+    --card: 220 12% 12%;
+    --card-foreground: 40 20% 90%;
+    --popover: 220 12% 12%;
+    --popover-foreground: 40 20% 90%;
+    --primary: 43 80% 55%;
+    --primary-foreground: 220 15% 8%;
+    --secondary: 220 10% 18%;
+    --secondary-foreground: 40 15% 80%;
+    --muted: 220 10% 15%;
+    --muted-foreground: 220 8% 55%;
+    --accent: 43 60% 40%;
+    --accent-foreground: 40 20% 95%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 10% 20%;
+    --input: 220 10% 20%;
+    --ring: 43 80% 55%;
+    --font-sans: Raleway, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+    --font-serif: "Crimson Text", ui-serif, Georgia, Cambria, Times New Roman, Times, serif;
+    --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+    --shadow-sm: 0px 1px 2.5px 0px hsla(0, 0%, 0%, 0.1);
+    --shadow: 0px 1px 5px 0px hsla(0, 0%, 0%, 0.1);
+    --shadow-md: 0px 1px 7.5px 0px hsla(0, 0%, 0%, 0.1);
+    --shadow-lg: 0px 1px 12.5px 0px hsla(0, 0%, 0%, 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+  }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: linear-gradient(135deg, hsl(43 90% 60%), hsl(43 80% 55%), hsl(35 70% 45%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gold-gradient {
+    border-image: linear-gradient(135deg, hsl(43 90% 60%), hsl(35 70% 45%)) 1;
+  }
+
+  .bg-gold-radial {
+    background: radial-gradient(ellipse at center, hsl(43 80% 55% / 0.15), transparent 70%);
+  }
+
+  .shadow-gold {
+    box-shadow: 0 0 30px hsl(43 80% 55% / 0.2), 0 0 60px hsl(43 80% 55% / 0.1);
+  }
+
+  .animate-pulse-gold {
+    animation: pulse-gold 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 20px hsl(43 80% 55% / 0.2); }
+    50% { box-shadow: 0 0 40px hsl(43 80% 55% / 0.4); }
+  }
+}
